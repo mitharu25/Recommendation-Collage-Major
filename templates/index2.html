@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Model</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <div class="row">
+        <!-- Form Input -->
+        <div class="col-md-4">
+            <h2>Test Model</h2>
+            <form method="post">
+                <!-- Nilai Mata Pelajaran -->
+                {% for field in [
+                    'Matematika', 'Seni_Budaya', 'Bahasa_Indonesia', 'Bahasa_Inggris', 'Fisika', 'Kimia', 'Biologi', 
+                    'Matematika_Lanjut', 'Sosiologi', 'Ekonomi', 'Geografi', 'Sejarah'
+                ] %}
+                    <label>{{ field.replace('_', ' ') }}: 
+                        <input type="number" step="any" name="{{ field }}" value="{{ request.form.get(field, '') }}" required>
+                    </label><br>
+                {% endfor %}
+
+                <br><label>Tipe Kepribadian</label><br>
+                {% for field in ['Realistic', 'Investigate', 'Artistic', 'Social', 'Enterpricing', 'Conventional'] %}
+                    <label>{{ field }}: 
+                        <input type="number" step="any" name="{{ field }}" value="{{ request.form.get(field, '') }}" required>
+                    </label><br>
+                {% endfor %}
+
+                <br><button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+
+        <!-- Hasil Prediksi -->
+        <div class="col-md-8">
+            {% if all_probabilities %}
+            <h3>Probabilitas Prediksi (Semua Rumpun Ilmu):</h3>
+            
+            {% set kategori = {
+                'Humaniora': ['Sejarah', 'Filsafat', 'Linguistik', 'Seni', 'Sastra Indonesia', 'Sastra Inggris'],
+                'Ilmu Sosial': ['Psikologi', 'Ekonomi', 'Sosial'],
+                'Ilmu Alam & Formal': ['Komputer', 'Astronomi / Kebumian', 'Biologi / Kelautan', 'Fisika / Biofisika', 'Kimia', 'Matematika'],
+                'Terapan': [
+                    'Perencanaan Wilayah', 'Konservasi Sumber Daya Alam', 'Teknologi Pangan', 'Ilmu Hayati',
+                    'Pariwisata', 'Transportasi', 'Ilmu Militer', 'Kedokteran', 'Bioteknologi', 'Informatika Medis',
+                    'Teknik atau Rekayasa', 'Sains Informasi Geografi', 'Ilmu Lingkungan', 'Farmasi', 'Geografi',
+                    'Hukum', 'Arsitektur', 'Desain', 'Ilmu Komunikasi', 'Studi Humanitas', 'Pendidikan Matematika',
+                    'Pendidikan Bahasa Inggris', 'Pendidikan Bahasa Indonesia', 'Keperawatan / Kebidanan',
+                    'Manajemen / Administrasi Bisnis', 'Sosial Politik', 'Akuntansi', 'Sains Data', 'Ilmu Komunikasi '
+                ]
+            } %}
+            
+            <div class="row">
+                {% for kelompok, probs in all_probabilities.items() %}
+                <div class="col-md-6 mb-4">
+                    <h5>{{ kelompok }}</h5>
+                    <table class="table table-bordered table-sm">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Jurusan</th>
+                                <th>%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for jurusan in kategori[kelompok] %}
+                                {% if jurusan in probs %}
+                                <tr>
+                                    <td>{{ jurusan }}</td>
+                                    <td>{{ probs[jurusan] }}</td>
+                                </tr>
+                                {% endif %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalur JurusanKu</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='image/mortarboard.png') }}">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='jQuery/jquery-3.6.0.min.js') }}"></script>   
+</head>
+
+<body class="container mt-5" style="background-color:rgba(205, 205, 205, 0.759);">
+  <h2 class="mb-4" style="color: black;">Masukan Nilai Mata Pelajaran</h2>
+  <hr style="color: rgb(0, 0, 0);">
+  <div class="container">
+    <form action="{{ url_for('form') }}" method="POST">
+      <p style="color: blue;">
+        <b>
+          Masukkan nilai mata pelajaran yang ditempuh saja. 
+          Jika tidak mengambil suatu mata pelajaran, harap dikosongkan atau tidak diisi saja.
+        </b>
+      </p>
+        <div class="mb-3">
+            <label for="inputNama" class="form-label fw-bold text-dark"><b>Nama Lengkap</b></label>
+            <input type="text" class="form-control" id="inputNama" name="nama" placeholder="Masukkan nama lengkap" required>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+            <div class="col">
+                <!-- Mapel Matematika -->
+                <div class="card shadow-lg border-primary h-100" style="width: 19rem;" id="card-Matematika">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Matematika</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Matematika" value="0" 
+                          oninput="hitungRataRata('Matematika')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Matematika">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Matematika" class="form-control" name="Matematika" readonly hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <!-- Mapel Seni Budaya -->
+                <div class="card shadow-lg border-primary h-100" style="width: 19rem;" id="card-Seni_Budaya">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Seni Budaya</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Seni_Budaya" value="0" 
+                          oninput="hitungRataRata('Seni_Budaya')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Seni_Budaya">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Seni_Budaya" class="form-control" name="Seni_Budaya" readonly 
+                        hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <!-- Mapel B.Indonesia -->
+                <div class="card shadow-lg border-primary h-100" style="width: 19rem;" id="card-Bahasa_Indonesia">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Bahasa Indonesia</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Bahasa_Indonesia" value="0" oninput="hitungRataRata('Bahasa_Indonesia')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Bahasa_Indonesia">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Bahasa_Indonesia" class="form-control" name="Bahasa_Indonesia" readonly hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <!-- Mapel B.Inggris -->
+                <div class="card shadow-lg border-primary h-100" style="width: 19rem;" id="card-Bahasa_Inggris">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Bahasa Inggris</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Bahasa_Inggris" value="0" oninput="hitungRataRata('Bahasa_Inggris')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Bahasa_Inggris">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Bahasa_Inggris" class="form-control" name="Bahasa_Inggris" readonly hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+        </div>      
+        <br>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+            <div class="col rumpun-IPA">
+                 <!-- Mapel Fisika -->
+                <div class="card shadow-lg border-primary h-100" style="width: 19rem; background-color: #e0f0ff;" id="card-Fisika">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Fisika</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Fisika" value="0" oninput="hitungRataRata('Fisika')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Fisika">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Fisika" class="form-control" name="Fisika" readonly hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+            <div class="col rumpun-IPA">
+                 <!-- Mapel Kimia -->
+                 <div class="card shadow-lg border-primary h-100" style="width: 19rem; background-color: #e0f0ff;" id="card-Kimia">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Kimia</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Kimia" value="0" oninput="hitungRataRata('Kimia')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Kimia">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Kimia" class="form-control" name="Kimia" readonly hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+            <div class="col rumpun-IPA">
+                 <!-- Mapel Biologi -->
+                 <div class="card shadow-lg border-primary h-100" style="width: 19rem; background-color: #e0f0ff;" id="card-Biologi">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Biologi</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Biologi" value="0" oninput="hitungRataRata('Biologi')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Biologi">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Biologi" class="form-control" name="Biologi" readonly hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+            <div class="col rumpun-IPA">
+                 <!-- Mapel Matematika_Lanjut -->
+                 <div class="card shadow-lg border-primary h-100" style="width: 19rem; background-color: #e0f0ff;" id="card-Matematika_Lanjut">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Matematika Lanjut</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Matematika_Lanjut" value="0" oninput="hitungRataRata('Matematika_Lanjut')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Matematika_Lanjut">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Matematika_Lanjut" class="form-control" name="Matematika_Lanjut" readonly hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+            <div class="col rumpun-IPS">
+                 <!-- Mapel Sosiologi -->
+                 <div class="card shadow-lg border-primary h-100" style="width: 19rem; background-color: #ccff90;" id="card-Sosiologi">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Sosiologi</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Sosiologi" value="0" oninput="hitungRataRata('Sosiologi')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Sosiologi">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Sosiologi" class="form-control" name="Sosiologi" readonly hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+            <div class="col rumpun-IPS">
+                 <!-- Mapel Ekonomi -->
+                 <div class="card shadow-lg border-primary h-100" style="width: 19rem; background-color: #ccff90;" id="card-Ekonomi">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Ekonomi</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Ekonomi" value="0" oninput="hitungRataRata('Ekonomi')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Ekonomi">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Ekonomi" class="form-control" name="Ekonomi" readonly hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+            <div class="col rumpun-IPS">
+                 <!-- Mapel Geografi -->
+                 <div class="card shadow-lg border-primary h-100" style="width: 19rem; background-color: #ccff90;" id="card-Geografi">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Geografi</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Geografi" value="0" oninput="hitungRataRata('Geografi')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Geografi">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Geografi" class="form-control" name="Geografi" readonly hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+            <div class="col rumpun-IPS">
+                 <!-- Mapel Sejarah -->
+                 <div class="card shadow-lg border-primary h-100" style="width: 19rem; background-color: #ccff90;" id="card-Sejarah">
+                    <div class="card-body">
+                      <h5 class="card-title fw-bold">Sejarah</h5>
+                        {% for i in range(6) %}
+                        <div class="mb-2">
+                          <input type="number" class="form-control nilai-input" data-card="Sejarah" value="0" oninput="hitungRataRata('Sejarah')">
+                        </div>
+                        {% endfor %}
+                        <div class="mb-2 text-dark fw-bold" id="output-rata-Sejarah">Rata-rata: 0.00</div>
+                        <input type="text" id="nilai-rata-Sejarah" class="form-control" name="Sejarah" readonly hidden value="0.00">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-grid gap-4 col-3 mt-4 mx-auto">
+            <button type="submit" class="btn-lg btn-primary mt-3"><b>Confirm</b></button>
+        </div>
+        <br><br><br>
+    </form>
+  </div>
+</body>
+
+<script>
+  function hitungRataRata(cardId) {
+        let total = 0;
+        let count = 0;
+        document.querySelectorAll(`.nilai-input[data-card="${cardId}"]`).forEach(input => {
+            let val = parseFloat(input.value);
+            if (!isNaN(val)) {
+            total += val;
+            count++;
+            }
+        });
+        let avg = count ? (total / count).toFixed(2) : "0.00";
+        document.getElementById(`output-rata-${cardId}`).textContent = `Rata-rata: ${avg}`;
+        document.getElementById(`nilai-rata-${cardId}`).value = avg;
+  }
+</script>   
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalur JurusanKu</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='image/mortarboard.png') }}">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='jQuery/jquery-3.6.0.min.js') }}"></script>  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+<div class="hero">
+     <div class="hero-content">
+        <h1>Jalur<br>Jurusan-ku<span>.</span></h1>
+        <p>Temukan jurusanmu. Bangun karier masa depanmu.</p>
+        <a href="{{ url_for('form') }}" class="btn">Mulai Test Sekarang ➡</a>
+    </div>
+</div>
+      
+<div id="about">Tentang Aplikasi</div>
+<section class="about-info">
+    <div class="container">
+    <h2 class="section-title"><i class="fas fa-info-circle"></i> Informasi Umum</h2>
+    <p class="section-description">
+        • Persebaran Mata Pelajaran mengikuti sistem kurikulum 2013 yaitu ada mapel dan mapel fokus IPA dan IPS. <br>
+        • Anda akan memasukkan nilai rapor dari semester 1-6 (kelas 1-3), setelah itu anda akan melakukan test kepribadian singkat.<br>
+        • Test kepribadian menggunakan Hollan Code (RIASEC) dengan pendekatan 1-2 kode saja tanpa kombinasi. <br>
+        • Untuk itu diharapkan hasil dari sistem bisa memberikan referensi rekomendasi jurusan yang mungkin cocok untuk keputusan anda. 
+    </p>
+    </div>
+</section>
+
+</body>
+</html>

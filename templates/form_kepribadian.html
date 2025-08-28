@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalur JurusanKu</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='image/mortarboard.png') }}">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='jQuery/jquery-3.6.0.min.js') }}"></script>   
+</head>
+
+<body class="container mt-5" style="background-color:rgba(205, 205, 205, 0.759);">
+    <h2 class="mb-4" style="color: black;">Test Minat Bakat (RIASEC)</h2>
+    <hr style="color: black;">
+    <div class="container py-4">
+        <div class="content-container p-4 rounded shadow" style="background-color: white;">
+          <form action="{{ url_for('form2') }}" method="POST" onsubmit="return validateCheckboxCount(event)">
+            <h6>
+              Dari kata-kata di bawah ini, pilih 8 hal yang kamu rasa
+              <span style="color: blue;"><b>paling bisa kamu lakukan tanpa kesulitan.</b></span>
+            </h6>
+            <br>
+            <div class="row">
+              <div class="col-3">
+                <div class="form-check">
+                  <input class="form-check-input riasec-checkbox" type="checkbox" name="R" value="R" id="checkbox1">
+                  <label class="form-check-label" for="checkbox1">
+                    Memperbaiki barang (R)
+                  </label>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="form-check">
+                  <input class="form-check-input riasec-checkbox" type="checkbox" name="I" value="I" id="checkbox2">
+                  <label class="form-check-label" for="checkbox2">
+                    Mencari solusi (I)
+                  </label>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="form-check">
+                  <input class="form-check-input riasec-checkbox" type="checkbox" name="S" value="S" id="checkbox3">
+                  <label class="form-check-label" for="checkbox3">
+                    Memberi saran (S)
+                  </label>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="form-check">
+                  <input class="form-check-input riasec-checkbox" type="checkbox" name="R" value="R" id="checkbox4">
+                  <label class="form-check-label" for="checkbox4">
+                    Mengutak-atik barang (R)
+                  </label>
+                </div>
+              </div>
+            </div>
+      
+            <div class="row mt-2">
+              <div class="col-3">
+                <div class="form-check">
+                  <input class="form-check-input riasec-checkbox" type="checkbox" name="A" value="A" id="checkbox5">
+                  <label class="form-check-label" for="checkbox5">
+                    Menari (A)
+                  </label>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="form-check">
+                  <input class="form-check-input riasec-checkbox" type="checkbox" name="E" value="E" id="checkbox6">
+                  <label class="form-check-label" for="checkbox6">
+                    Mengelola acara (E)
+                  </label>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="form-check">
+                  <input class="form-check-input riasec-checkbox" type="checkbox" name="S" value="S" id="checkbox7">
+                  <label class="form-check-label" for="checkbox7">
+                    Memahami orang lain (S)
+                  </label>
+                </div>
+              </div>
+              <div class="col-3">
+                <div class="form-check">
+                  <input class="form-check-input riasec-checkbox" type="checkbox" name="A" value="A" id="checkbox8">
+                  <label class="form-check-label" for="checkbox8">
+                    Menulis cerita (A)
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="I" value="I" id="checkbox9">
+                    <label class="form-check-label" for="checkbox9">
+                        Menganalisis masalah (I)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="A" value="A" id="checkbox10">
+                    <label class="form-check-label" for="checkbox10">
+                        Bermusik (A)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="R" value="R" id="checkbox11">
+                    <label class="form-check-label" for="checkbox11">
+                        Membongkar-pasang barang (R)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="C" value="C" id="checkbox12">
+                    <label class="form-check-label" for="checkbox12">
+                        Membereskan barang (C)
+                    </label>
+                  </div>
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="S" value="S" id="checkbox13">
+                    <label class="form-check-label" for="checkbox13">
+                        Mengajar (S)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="C" value="C" id="checkbox14">
+                    <label class="form-check-label" for="checkbox14">
+                        Mengurutkan (C)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="E" value="E" id="checkbox15">
+                    <label class="form-check-label" for="checkbox15">
+                        Memimpin kelompok (E)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="S" value="S" id="checkbox16">
+                    <label class="form-check-label" for="checkbox16">
+                        Membantu (S)
+                    </label>
+                  </div>
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-3">
+                  <div class="form-check"> 
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="E" value="E" id="checkbox17">
+                    <label class="form-check-label" for="checkbox17">
+                        Menjual benda (E)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="I" value="I" id="checkbox18">
+                    <label class="form-check-label" for="checkbox18">
+                        Menghitung (I)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="I" value="I" id="checkbox19">
+                    <label class="form-check-label" for="checkbox19">
+                        Berpikir logis (I)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="E" value="E" id="checkbox20">
+                    <label class="form-check-label" for="checkbox20">
+                        Membujuk orang (E)
+                    </label>
+                  </div>
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="C" value="C" id="checkbox21">
+                    <label class="form-check-label" for="checkbox21">
+                        Mengikuti aturan (C)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="R" value="R" id="checkbox22">
+                    <label class="form-check-label" for="checkbox22">
+                        Merakit benda (R)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="A" value="A" id="checkbox23">
+                    <label class="form-check-label" for="checkbox23">
+                        Menggambar (A)
+                    </label>
+                  </div>
+                </div>
+                <div class="col-3">
+                  <div class="form-check">
+                    <input class="form-check-input riasec-checkbox" type="checkbox" name="C" value="C" id="checkbox24">
+                    <label class="form-check-label" for="checkbox24">
+                        Menjalankan rutin (C)
+                    </label>
+                  </div>
+                </div>
+            </div>
+            <br>
+            <div class="d-grid gap-4 col-3 mt-4 mx-auto">
+                <button type="submit" class="btn btn-warning mt-3"><b>Submit</b></button>
+            </div>
+          </form>
+        </div>
+      </div>
+</body>
+<script>
+  const checkboxes = document.querySelectorAll('.riasec-checkbox');
+  const maxChecked = 8;
+
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      const checkedCount = document.querySelectorAll('.riasec-checkbox:checked').length;
+
+      if (checkedCount > maxChecked) {
+        cb.checked = false;
+        alert(`Maksimal hanya boleh memilih ${maxChecked} pilihan.`);
+      }
+    });
+  });
+
+  function validateCheckboxCount() {
+    const checkedCount = document.querySelectorAll('.riasec-checkbox:checked').length;
+    if (checkedCount !== maxChecked) {
+      alert(`Anda harus memilih tepat ${maxChecked} pilihan.`);
+      return false; 
+    }
+    return true;
+  }
+</script>
+</html>

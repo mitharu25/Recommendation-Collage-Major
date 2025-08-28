@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalur JurusanKu</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='image/mortarboard.png') }}">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='jQuery/jquery-3.6.0.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body class="container mt-5" style="background-color:rgba(111, 60, 249, 0.878);">
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <div class="card shadow-lg border-0 h-100">
+          <div class="card-body">
+            <a href="{{ url_for('index') }}" class="btn btn-warning mb-3">← Kembali ke Home</a>
+            <hr>
+            <div class="d-grid gap-2">
+              <a href="{{ url_for('download_excel') }}" class="btn btn-primary mb-3">Download Hasil</a>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+              <i class="bi bi-person-circle fs-3 me-2 text-primary"></i>
+              <h5 class="mb-0">{{ session['nama'] }}</h5>
+            </div>
+            <hr>
+            <h5><b>Minat Bakat</b></h5>
+            <table class="table table-bordered mt-3">
+              <thead class="table-light">
+                <tr>
+                  <th class="table-primary">RIASEC</th>
+                  <th class="table-primary text-center">Skor</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% set tipe_nama = {
+                  'R': 'Realistic',
+                  'I': 'Investigative',
+                  'A': 'Artistic',
+                  'S': 'Social',
+                  'E': 'Enterprising',
+                  'C': 'Conventional'
+                } %}
+                {% for tipe in ['R', 'I', 'A', 'S', 'E', 'C'] %}
+                <tr>
+                  <td>{{ tipe_nama[tipe] }}</td>
+                  <td class="text-center">{{ session[tipe] }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            <hr>
+            <h5><b>Mata Pelajaran</b></h5>
+            <table class="table table-bordered text-center align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th class="table-primary">No</th>
+                  <th class="table-primary">Mata Pelajaran</th>
+                  <th class="table-primary">Nilai</th>
+                  <th class="table-primary">Status</th>
+                </tr>
+              </thead>
+                {% set daftar_mapel = [
+                  'Matematika', 'Seni_Budaya', 'Bahasa_Indonesia', 'Bahasa_Inggris',
+                  'Fisika', 'Kimia', 'Biologi', 'Matematika_Lanjut',
+                  'Sosiologi', 'Ekonomi', 'Geografi', 'Sejarah'
+                ] %}
+                {% set ns = namespace(nomor=1) %}
+                  {% for mapel in daftar_mapel %}
+                  {% set nilai = session[mapel]|float %}
+                  {% if 61 <= nilai <= 100 %}
+                    {% if nilai >= 88 %}
+                      {% set status = 'Sangat Baik' %}
+                      {% set badge = 'warning' %}
+                    {% elif nilai >= 74 %}
+                      {% set status = 'Baik' %}
+                      {% set badge = 'primary' %}
+                    {% else %}
+                      {% set status = 'Kurang' %}
+                      {% set badge = 'danger' %}
+                    {% endif %}
+                    <tr>
+                      <td>{{ ns.nomor }}</td>
+                      <td>{{ mapel.replace('_', ' ') }}</td>
+                      <td>{{ nilai }}</td>
+                      <td><span class="badge bg-{{ badge }}">{{ status }}</span></td>
+                    </tr>
+                    {% set ns.nomor = ns.nomor + 1 %}
+                  {% endif %}
+                {% endfor %}
+              </tbody>
+            </table>  
+          </div>
+        </div> 
+      </div>
+      <div class="col-lg-8">
+        <div class="row">
+          <!-- Grafik 1 -->
+          <div class="col-md-6 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+              <div class="card-body">
+                <h5>Humaniora</h5>
+                <hr>
+                <canvas id="chartHumaniora" height="250"></canvas>
+              </div>
+            </div>
+          </div>
+  
+          <!-- Grafik 2 -->
+          <div class="col-md-6 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+              <div class="card-body">
+                <h5>Sosial</h5>
+                <hr>
+                <canvas id="chartSosial" height="250"></canvas>
+              </div>
+            </div>
+          </div>
+  
+          <!-- Grafik 3 -->
+          <div class="col-md-6 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+              <div class="card-body">
+                <h5>Alam & Formal</h5>
+                <hr>
+                <canvas id="chartFormal" height="250"></canvas>
+              </div>
+            </div>
+          </div>
+  
+          <!-- Grafik 4 -->
+          <div class="col-md-6 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+              <div class="card-body">
+                <h5>Terapan</h5>
+                <hr>
+                <canvas id="chartTerapan" height="250"></canvas>
+              </div>
+            </div>
+          </div>
+  
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const kategori = {
+      'Humaniora': ['Sejarah', 'Filsafat', 'Linguistik', 'Seni', 'Sastra Indonesia', 'Sastra Inggris'],
+      'Ilmu Sosial': ['Psikologi', 'Ekonomi', 'Sosial'],
+      'Ilmu Alam & Formal': ['Komputer', 'Astronomi / Kebumian', 'Biologi / Kelautan', 'Fisika / Biofisika', 'Kimia', 'Matematika'],
+      'Terapan': [
+        'Perencanaan Wilayah', 'Konservasi Sumber Daya Alam', 'Teknologi Pangan', 'Ilmu Hayati',
+        'Pariwisata', 'Transportasi', 'Ilmu Militer', 'Kedokteran', 'Bioteknologi', 'Informatika Medis',
+        'Teknik atau Rekayasa', 'Sains Informasi Geografi', 'Ilmu Lingkungan', 'Farmasi', 'Geografi',
+        'Hukum', 'Arsitektur', 'Desain', 'Ilmu Komunikasi', 'Studi Humanitas', 'Pendidikan Matematika',
+        'Pendidikan Bahasa Inggris', 'Pendidikan Bahasa Indonesia', 'Keperawatan / Kebidanan',
+        'Manajemen / Administrasi Bisnis', 'Sosial Politik', 'Akuntansi', 'Sains Data', 'Ilmu Komunikasi '
+      ]
+  };
+
+  const allProbabilities = JSON.parse('{{ all_probabilities|tojson|safe }}');
+
+function createChart(chartId, categoryName) {
+  const ctx = document.getElementById(chartId);
+  if (!ctx) {
+    console.error(`Element with ID ${chartId} not found`);
+    return;
+  }
+
+  const categoryData = allProbabilities[categoryName] || {};
+  const availableData = kategori[categoryName]
+  .filter(jurusan => (jurusan in categoryData) && categoryData[jurusan] > 0)
+  .map(jurusan => ({
+    label: jurusan,
+    value: categoryData[jurusan]
+  }))
+  .sort((a, b) => b.value - a.value);
+
+  if (availableData.length === 0) {
+    // Sembunyikan canvas, bukan hapus
+    ctx.style.display = 'none';
+
+    // Cek apakah sudah ada pesan sebelumnya
+    if (!ctx.parentElement.querySelector('.no-data-message')) {
+        const message = document.createElement('p');
+        message.className = 'text-muted mt-2 no-data-message';
+        message.innerText = 'Tidak ada jurusan yang direkomendasikan';
+        ctx.parentElement.appendChild(message);
+    }
+
+    return;
+  }
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: availableData.map(d => d.label),
+      datasets: [{
+        label: 'Persentase (%)',
+        data: availableData.map(d => d.value),
+        backgroundColor: 'rgba(0, 123, 255, 0.8)',  // warna biru
+    borderColor: 'rgba(0, 123, 255, 1)',
+        borderWidth: 1,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',  
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: true }
+      },
+      scales: {
+        x: { beginAtZero: true, title: { display: true, text: 'Persentase' } },
+        y: { ticks: { autoSkip: false } }
+      }
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('All Probabilities:', allProbabilities);
+  createChart('chartHumaniora', 'Humaniora');
+  createChart('chartSosial', 'Ilmu Sosial');
+  createChart('chartFormal', 'Ilmu Alam & Formal');
+  createChart('chartTerapan', 'Terapan');
+});
+</script>
+  
+</body>
+</html>
